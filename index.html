@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="A special birthday surprise 💜">
+    <title>💜 Happy Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Music with Toggle -->
+    <div class="audio-controls">
+        <button id="musicToggle" class="music-toggle" aria-label="Toggle music" title="Toggle music">
+            <span class="music-icon">🔊</span>
+        </button>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="BG MUSIC.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Progress Indicator -->
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts"></div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- Section 1: Intro/Welcome with Photos -->
+    <section class="slide intro-slide" data-slide="0">
+        <div class="slide-content">
+            <div class="intro-header">
+                <h1 class="typewriter" id="typewriterText">Happy Birthday 💜</h1>
+                <p class="date-display" id="dateDisplay"></p>
+            </div>
+            
+            <!-- Photo Carousel -->
+            <div class="intro-photo-carousel">
+                <div class="intro-photo-wrapper">
+                    <div class="intro-photo-item active" data-photo="0">
+                        <img src="rawr (2).png" alt="Us together">
+                    </div>
+                    <div class="intro-photo-item" data-photo="1">
+                        <img src="photo2.png" alt="Us together">
+                    </div>
+                    <div class="intro-photo-item" data-photo="2">
+                        <img src="photo3.png" alt="Us together">
+                    </div>
+                </div>
+                <div class="intro-photo-dots">
+                    <span class="dot active" onclick="goToIntroPhoto(0)" aria-label="Photo 1"></span>
+                    <span class="dot" onclick="goToIntroPhoto(1)" aria-label="Photo 2"></span>
+                    <span class="dot" onclick="goToIntroPhoto(2)" aria-label="Photo 3"></span>
+                </div>
+            </div>
+            
+            <p class="subtitle">I made something special just for you...</p>
+            <button class="btn btn-primary" onclick="nextSlide()" aria-label="Begin the surprise">
+                <span>Begin</span>
+                <span class="btn-emoji">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 2: Message Sequence -->
+    <section class="slide message-slide" data-slide="1">
+        <div class="slide-content">
+            <h2 class="slide-title">Our Story</h2>
+            <div class="message-container">
+                <p id="messageLine1" class="message" style="display: none;">Do you remember December 25, 2025?</p>
+                <p id="messageLine2" class="message" style="display: none;">The day we met...</p>
+                <p id="messageLine3" class="message" style="display: none;">From that moment, you changed everything.</p>
+                <p id="messageLine4" class="message heart-emoji" style="display: none;">💜</p>
+            </div>
+            <button class="btn btn-secondary" id="messageBtn" onclick="showNextMessage()" aria-label="Continue to next message">
+                <span>Continue</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 2.5: Pride & Perseverance -->
+    <section class="slide pride-slide" data-slide="2">
+        <div class="slide-content">
+            <h2 class="slide-title">Our Strength</h2>
+            <div class="message-container">
+                <p id="prideLine1" class="message" style="display: none;">I'm so proud of us.</p>
+                <p id="prideLine2" class="message" style="display: none;">There were moments when things felt hard...</p>
+                <p id="prideLine3" class="message" style="display: none;">But we didn't give up on each other.</p>
+                <p id="prideLine4" class="message heart-emoji" style="display: none;">That's what makes us so strong. 💜</p>
+            </div>
+            <button class="btn btn-secondary" id="prideBtn" onclick="showNextPrideMessage()" aria-label="Continue to next message">
+                <span>Continue</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 3: Daily Happiness -->
+    <section class="slide happiness-slide" data-slide="3">
+        <div class="slide-content">
+            <h2 class="slide-title">Every Day With You</h2>
+            <div class="message-container">
+                <p id="happyLine1" class="message" style="display: none;">Every single day, I wake up happy.</p>
+                <p id="happyLine2" class="message" style="display: none;">Because I get to spend it with you.</p>
+                <p id="happyLine3" class="message" style="display: none;">Even when we're apart, I think about you constantly.</p>
+                <p id="happyLine4" class="message heart-emoji" style="display: none;">The thought of you makes everything better. 💜</p>
+            </div>
+            <button class="btn btn-secondary" id="happyBtn" onclick="showNextHappyMessage()" aria-label="Continue to next message">
+                <span>Continue</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 4: Photo Gallery -->
+    <section class="slide gallery-slide" data-slide="4">
+        <div class="slide-content">
+            <h2 class="slide-title">Our Moments Together</h2>
+            <div class="gallery-container">
+                <div class="gallery-wrapper">
+                    <div class="gallery-item active" data-index="0">
+                        <img src="assets/images/photo1.jpg" alt="Our memory 1" loading="lazy">
+                    </div>
+                    <div class="gallery-item" data-index="1">
+                        <img src="assets/images/photo2.jpg" alt="Our memory 2" loading="lazy">
+                    </div>
+                    <div class="gallery-item" data-index="2">
+                        <img src="assets/images/photo3.jpg" alt="Our memory 3" loading="lazy">
+                    </div>
+                    <div class="gallery-item" data-index="3">
+                        <img src="assets/images/photo4.jpg" alt="Our memory 4" loading="lazy">
+                    </div>
+                </div>
+                <div class="gallery-nav">
+                    <button class="nav-btn" onclick="prevPhoto()" aria-label="Previous photo">‹</button>
+                    <span id="photoCount" role="status">1 / 4</span>
+                    <button class="nav-btn" onclick="nextPhoto()" aria-label="Next photo">›</button>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="nextSlide()" aria-label="Continue">
+                <span>Next</span>
+                <span class="btn-emoji">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 5: Interactive Buttons -->
+    <section class="slide interactive-slide" data-slide="5">
+        <div class="slide-content">
+            <h2 class="slide-title">A Few Questions...</h2>
+            <div class="interactive-buttons">
+                <button class="interactive-btn" onclick="revealAnswer(0)" aria-label="What do I love most about you?">
+                    <span class="question">❓ What do I love most about you?</span>
+                    <span class="answer" style="display: none;">Everything about you 💜</span>
+                </button>
+                <button class="interactive-btn" onclick="revealAnswer(1)" aria-label="What's my favorite memory with you?">
+                    <span class="question">🤔 What's my favorite memory with you?</span>
+                    <span class="answer" style="display: none;">Every single moment we share</span>
+                </button>
+                <button class="interactive-btn" onclick="revealAnswer(2)" aria-label="What do you mean to me?">
+                    <span class="question">💭 What do you mean to me?</span>
+                    <span class="answer" style="display: none;">Everything in the world</span>
+                </button>
+            </div>
+            <button class="btn btn-primary" onclick="nextSlide()" aria-label="Continue">
+                <span>Next</span>
+                <span class="btn-emoji">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 6: Playful Game -->
+    <section class="slide game-slide" data-slide="6">
+        <div class="slide-content">
+            <h2 class="slide-title">A Little Game</h2>
+            <p class="game-question">Do you love me? 👀</p>
+            <div class="button-game">
+                <button class="btn btn-yes" onclick="yesClick()" aria-label="Yes">
+                    <span>YES!</span>
+                    <span class="btn-emoji">💜</span>
+                </button>
+                <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()" aria-label="No - this button will move away">
+                    <span>No</span>
+                </button>
+            </div>
+            <p id="gameMessage" style="display: none; margin-top: 20px; font-size: 18px; color: #d946a6;" role="status">
+                I knew it! 😘
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 7: Coming Soon -->
+    <section class="slide soon-slide" data-slide="7">
+        <div class="slide-content">
+            <h2 class="slide-title">Counting Down</h2>
+            <div class="message-container">
+                <p id="soonLine1" class="message" style="display: none;">I'm counting down the days...</p>
+                <p id="soonLine2" class="message" style="display: none;">Until I finally get to hold you.</p>
+                <p id="soonLine3" class="message" style="display: none;">I'm so excited to see you soon.</p>
+                <p id="soonLine4" class="message heart-emoji" style="display: none;">You have no idea how much I miss you. 💜</p>
+            </div>
+            <button class="btn btn-secondary" id="soonBtn" onclick="showNextSoonMessage()" aria-label="Continue to next message">
+                <span>Continue</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 8: Final Letter -->
+    <section class="slide final-slide" data-slide="8">
+        <div class="slide-content">
+            <h2 class="slide-title">One Last Thing...</h2>
+            <div class="letter">
+                <div class="letter-content">
+                    <p>
+                        Happy Birthday to the person who makes my heart skip a beat every single day.
+                    </p>
+                    <p>
+                        You've brought so much joy, laughter, and love into my life. Every moment with you feels like a gift. I'm endlessly grateful that we found each other and that we never gave up.
+                    </p>
+                    <p>
+                        Waking up knowing I get to spend another day thinking about you and counting down to seeing you makes life so much brighter. You fill my days with happiness and purpose.
+                    </p>
+                    <p>
+                        I can't wait to create a thousand more memories with you. Thank you for being you, and for choosing us every single day.
+                    </p>
+                    <p class="love-message">
+                        I love you 💜
+                    </p>
+                    <p class="signature">
+                        Always yours,<br>
+                        <span id="senderName">[Shane]</span>
+                    </p>
+                </div>
+            </div>
+            <div class="final-actions">
+                <button class="btn btn-primary" onclick="restart()" aria-label="Start over">
+                    <span>Start Over</span>
+                    <span class="btn-emoji">🔄</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
